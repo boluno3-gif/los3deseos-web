@@ -1,0 +1,3 @@
+{
+  "rewrites": [{ "source": "/lampara/:id", "destination": "/index.html" }]
+}
