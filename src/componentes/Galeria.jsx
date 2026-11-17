@@ -1,37 +1,38 @@
 import { useState } from "react";
 
-// Si falta una foto real, se imita con la foto encendida (filtro o zoom)
-function vistasDe({ encendida, apagada, detalle, ambiente }) {
-  return [
-    { nombre: "Encendida", src: encendida },
-    { nombre: "Apagada", src: apagada ?? encendida, efecto: !apagada && "efecto-apagada" },
-    { nombre: "Detalle", src: detalle ?? encendida, efecto: !detalle && "efecto-detalle" },
-    { nombre: "En ambiente", src: ambiente },
-  ];
-}
-
-function Vista({ vista }) {
-  if (!vista.src) return <span className="vista vista-pendiente">Foto {vista.nombre.toLowerCase()}</span>;
-  return <img className={`vista ${vista.efecto || ""}`} src={vista.src} alt="" />;
+// Galería de la ficha: foto grande y miniaturas de todas las fotos de la lámpara.
+// Las fotos apaisadas (más anchas que altas) se ven enteras, sin recortar.
+function Foto({ src, className = "" }) {
+  const [apaisada, setApaisada] = useState(false);
+  return (
+    <img
+      className={`vista ${apaisada ? "vista-apaisada" : ""} ${className}`}
+      src={src}
+      alt=""
+      onLoad={(e) => setApaisada(e.currentTarget.naturalWidth > e.currentTarget.naturalHeight)}
+    />
+  );
 }
 
 export default function Galeria({ lampara }) {
-  const vistas = vistasDe(lampara.fotos);
+  const fotos = lampara.fotos.galeria ?? [lampara.fotos.encendida];
   const [elegida, setElegida] = useState(0);
 
   return (
     <div className="galeria">
       <div className="galeria-principal">
-        <Vista vista={vistas[elegida]} />
+        <Foto key={fotos[elegida]} src={fotos[elegida]} />
       </div>
-      <div className="miniaturas">
-        {vistas.map((vista, i) => (
-          <button key={vista.nombre} type="button" aria-label={vista.nombre} aria-pressed={i === elegida} onClick={() => setElegida(i)}>
-            <Vista vista={vista} />
-          </button>
-        ))}
-      </div>
-      <p className="leyenda">{vistas[elegida].nombre}</p>
+      {fotos.length > 1 && (
+        <div className="miniaturas">
+          {fotos.map((src, i) => (
+            <button key={src} type="button" aria-label={`Foto ${i + 1} de ${fotos.length}`} aria-pressed={i === elegida} onClick={() => setElegida(i)}>
+              <img className="vista" src={src} alt="" loading="lazy" />
+            </button>
+          ))}
+        </div>
+      )}
+      <p className="leyenda">Foto {elegida + 1} de {fotos.length}</p>
     </div>
   );
 }

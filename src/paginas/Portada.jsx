@@ -3,6 +3,7 @@ import { tienda, lamparas } from "../datos.js";
 import Logo from "../componentes/Logo.jsx";
 import TarjetaLampara from "../componentes/TarjetaLampara.jsx";
 import PieDePagina from "../componentes/PieDePagina.jsx";
+import Revista from "../componentes/Revista.jsx";
 
 const pasos = [
   { titulo: "Eliges", texto: "El modelo, el color y el tono de la luz." },
@@ -56,6 +57,8 @@ export default function Portada() {
             </div>
           </div>
         </section>
+
+        <Revista />
 
         <section id="catalogo" className="ancho seccion">
           <div className="seccion-titulo">

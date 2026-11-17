@@ -3,10 +3,10 @@ import { enlaceEtsy } from "../datos.js";
 import Precio from "./Precio.jsx";
 
 // Convierte el avance p (0 a 1) en un valor de 0 a 1 entre los puntos a y b
-const tramo = (p, a, b) => Math.min(1, Math.max(0, (p - a) / (b - a)));
+export const tramo = (p, a, b) => Math.min(1, Math.max(0, (p - a) / (b - a)));
 
 // Cuánto se ha bajado dentro de la escena: 0 al entrar, 1 al salir
-function useProgreso(ref) {
+export function useProgreso(ref) {
   const [p, setP] = useState(0);
 
   useEffect(() => {
