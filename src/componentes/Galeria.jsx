@@ -1,14 +1,17 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 // Galería de la ficha: foto grande y miniaturas de todas las fotos de la lámpara.
+// La foto grande se desliza con el dedo (o arrastrando con el ratón) a izquierda y derecha.
 // Las fotos apaisadas (más anchas que altas) se ven enteras, sin recortar.
-function Foto({ src, className = "" }) {
+
+function Foto({ src }) {
   const [apaisada, setApaisada] = useState(false);
   return (
     <img
-      className={`vista ${apaisada ? "vista-apaisada" : ""} ${className}`}
+      className={`vista ${apaisada ? "vista-apaisada" : ""}`}
       src={src}
       alt=""
+      draggable="false"
       onLoad={(e) => setApaisada(e.currentTarget.naturalWidth > e.currentTarget.naturalHeight)}
     />
   );
@@ -17,11 +20,68 @@ function Foto({ src, className = "" }) {
 export default function Galeria({ lampara }) {
   const fotos = lampara.fotos.galeria ?? [lampara.fotos.encendida];
   const [elegida, setElegida] = useState(0);
+  const [arrastre, setArrastre] = useState(null); // píxeles que se ha movido el dedo
+  const caja = useRef(null);
+  const gesto = useRef(null);
+
+  const ir = (i) => setElegida(Math.min(fotos.length - 1, Math.max(0, i)));
+
+  function alPulsar(e) {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    gesto.current = { x: e.clientX, y: e.clientY, id: e.pointerId, horizontal: null };
+  }
+
+  function alMover(e) {
+    const g = gesto.current;
+    if (!g || g.id !== e.pointerId) return;
+    const dx = e.clientX - g.x;
+    const dy = e.clientY - g.y;
+    if (g.horizontal === null) {
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      g.horizontal = Math.abs(dx) > Math.abs(dy);
+      if (!g.horizontal) { gesto.current = null; return; } // gesto vertical: deja bajar la página
+      caja.current.setPointerCapture(e.pointerId);
+    }
+    // En la primera y la última foto ofrece resistencia, como un tope
+    const enTope = (dx > 0 && elegida === 0) || (dx < 0 && elegida === fotos.length - 1);
+    setArrastre(enTope ? dx / 3 : dx);
+  }
+
+  function alSoltar(e) {
+    const g = gesto.current;
+    if (!g || g.id !== e.pointerId) return;
+    gesto.current = null;
+    if (!g.horizontal || arrastre === null) return;
+    const umbral = Math.min(60, caja.current.offsetWidth * 0.15);
+    if (arrastre < -umbral) ir(elegida + 1);
+    else if (arrastre > umbral) ir(elegida - 1);
+    setArrastre(null);
+  }
 
   return (
     <div className="galeria">
-      <div className="galeria-principal">
-        <Foto key={fotos[elegida]} src={fotos[elegida]} />
+      <div
+        ref={caja}
+        className={`galeria-principal${arrastre !== null ? " arrastrando" : ""}`}
+        onPointerDown={alPulsar}
+        onPointerMove={alMover}
+        onPointerUp={alSoltar}
+        onPointerCancel={alSoltar}
+        onKeyDown={(e) => {
+          if (e.key === "ArrowRight") ir(elegida + 1);
+          if (e.key === "ArrowLeft") ir(elegida - 1);
+        }}
+        tabIndex={0}
+        aria-roledescription="galería"
+        aria-label={`Fotos de la lámpara ${lampara.nombre}. Desliza o usa las flechas del teclado`}
+      >
+        <div className="galeria-pista" style={{ transform: `translateX(calc(${-elegida * 100}% + ${arrastre ?? 0}px))` }}>
+          {fotos.map((src) => (
+            <div key={src} className="galeria-foto">
+              <Foto src={src} />
+            </div>
+          ))}
+        </div>
       </div>
       {fotos.length > 1 && (
         <div className="miniaturas">

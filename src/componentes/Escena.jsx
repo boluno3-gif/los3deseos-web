@@ -43,7 +43,8 @@ export default function Escena({ lampara }) {
   const ref = useRef(null);
   const p = useProgreso(ref);
   const luz = tramo(p, 0.3, 0.75);
-  const { encendida, apagada } = lampara.fotos;
+  // Fotos recolocadas para que la lámpara no se mueva al encenderse
+  const { encendida, apagada } = lampara.fotos.escena ?? lampara.fotos;
 
   const opacidad = {
     texto1: 1 - tramo(p, 0.22, 0.3),

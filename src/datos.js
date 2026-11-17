@@ -36,9 +36,14 @@ export const tienda = {
 // Cada lámpara. Fotos: cada lámpara tiene su carpeta en public/fotos/ con las fotos
 // numeradas en el orden de la galería: 1.jpg es la encendida y 2.jpg la apagada.
 // Para añadir una foto, ponla con el siguiente número y sube "cantidad" en 1.
-const fotosDe = (carpeta, cantidad) => {
+// "ajustadas": la carpeta tiene además escena-encendida.jpg y escena-apagada.jpg, copias de
+// 1.jpg y 2.jpg recolocadas para que la lámpara coincida al pasar de apagada a encendida.
+const fotosDe = (carpeta, cantidad, ajustadas = false) => {
   const lista = Array.from({ length: cantidad }, (_, i) => `/fotos/${carpeta}/${i + 1}.jpg`);
-  return { encendida: lista[0], apagada: lista[1], galeria: lista };
+  const escena = ajustadas
+    ? { encendida: `/fotos/${carpeta}/escena-encendida.jpg`, apagada: `/fotos/${carpeta}/escena-apagada.jpg` }
+    : { encendida: lista[0], apagada: lista[1] };
+  return { encendida: lista[0], apagada: lista[1], galeria: lista, escena };
 };
 
 export const lamparas = [
@@ -54,7 +59,7 @@ export const lamparas = [
     },
     descripcion:
       "Una lámpara de mesa de lamas onduladas sobre una base acanalada. Apagada parece una escultura, y encendida la luz se cuela entre las lamas y dibuja sombras suaves. Queda bien en la mesita de noche, una estantería o el salón.",
-    fotos: fotosDe("lamas", 9),
+    fotos: fotosDe("lamas", 9, true),
   },
   {
     id: "opalo-mini",
@@ -68,7 +73,7 @@ export const lamparas = [
     },
     descripcion:
       "Una lámpara de mesa con forma ondulada y retorcida. Apagada luce como una pieza de decoración, y encendida brilla entera con una luz cálida y suave. Queda bien en la mesita de noche, una estantería o el salón.",
-    fotos: fotosDe("opalo", 9),
+    fotos: fotosDe("opalo", 9, true),
   },
   {
     id: "marea-mini",
@@ -82,7 +87,7 @@ export const lamparas = [
     },
     descripcion:
       "Una lámpara de mesa con forma de espiral trenzada. Apagada luce como una pieza de decoración, y encendida la trama reparte una luz cálida y suave. Queda bien en la mesita de noche, una estantería o el salón.",
-    fotos: fotosDe("marea", 7),
+    fotos: fotosDe("marea", 7, true),
   },
   {
     id: "arbol-de-navidad",
@@ -97,7 +102,7 @@ export const lamparas = [
     },
     descripcion:
       "Una lámpara con forma de árbol de Navidad en espiral, rematada con una estrella. Apagada decora como un adorno más, y encendida da una luz cálida y suave. Perfecta para el salón, la entrada o como regalo.",
-    fotos: fotosDe("arbol", 11),
+    fotos: fotosDe("arbol", 11, true),
   },
 ];
 
