@@ -4,15 +4,13 @@ import Logo from "../componentes/Logo.jsx";
 import TarjetaLampara from "../componentes/TarjetaLampara.jsx";
 import PieDePagina from "../componentes/PieDePagina.jsx";
 import Revista from "../componentes/Revista.jsx";
+import FotosPortada from "../componentes/FotosPortada.jsx";
 
 const pasos = [
   { titulo: "Eliges", texto: "El modelo, el color y el tono de la luz." },
   { titulo: "Se imprime para ti", texto: "Capa a capa en PLA, durante varias horas." },
   { titulo: "La montamos y te llega", texto: "Revisada y bien embalada." },
 ];
-
-// Fotos del fondo de la portada: Lamas en el centro, sin el árbol
-const fotosPortada = ["opalo-mini", "lamas", "marea-mini"].map((id) => lamparas.find((l) => l.id === id));
 
 export default function Portada() {
   const { oferta, videoPortada, mostrarEncargos, resenas } = tienda;
@@ -52,9 +50,7 @@ export default function Portada() {
                 <a className="boton boton-borde" href={tienda.etsy} target="_blank" rel="noopener">Tienda en Etsy</a>
               </div>
             </div>
-            <div className="hero-fotos" aria-hidden="true">
-              {fotosPortada.map((l) => <img key={l.id} src={l.fotos.encendida} alt="" />)}
-            </div>
+            <FotosPortada />
           </div>
         </section>
 
