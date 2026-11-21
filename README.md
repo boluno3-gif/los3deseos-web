@@ -11,7 +11,8 @@ Web de lámparas impresas en 3D, hecha con React + Vite.
 | `src/estilos.css` | Colores, tamaños y diseño |
 | `src/paginas/Portada.jsx` | La página de inicio |
 | `src/paginas/Ficha.jsx` | La plantilla de las fichas (una sola para todas las lámparas) |
-| `src/componentes/` | Piezas que se repiten: tarjeta, precio, galería, escena que se enciende, pie de página, logo |
+| `src/componentes/` | Piezas que se repiten: tarjeta, precio, galería, escena que se enciende, rueda de fotos de la portada, revista, pie de página, logo |
+| `public/.htaccess` | Hace que las fichas funcionen en Hostinger al entrar por enlace directo. No lo borres |
 
 ## Abrirla en tu ordenador (la primera vez)
 
@@ -33,23 +34,26 @@ Web de lámparas impresas en 3D, hecha con React + Vite.
 
 - **Quitar la oferta:** cambia `activa: true` por `activa: false`.
 - **Cambiar un precio:** cambia `precio: 34.9` (con punto, no con coma).
-- **Cable y plazo:** sustituye `[CABLE Y ENCHUFE]` y `[PLAZO]`.
-- **Fotos reales:** copia la foto en `public/fotos/` y añádela a la lámpara, por ejemplo:
-  ```js
-  fotos: { encendida: "/fotos/lamas.jpg", apagada: "/fotos/lamas-apagada.jpg", detalle: "/fotos/lamas-detalle.jpg", ambiente: "/fotos/lamas-ambiente.jpg" },
-  ```
-  Mientras falte una, la web la imita o deja un hueco. Las fotos actuales son provisionales y de poca calidad: sustitúyelas por las originales con el mismo nombre.
-- **Nueva lámpara:** copia uno de los bloques `{ id: ..., }` de la lista `lamparas` y cambia sus datos. Aparece sola en la portada y tiene su propia ficha en `/lampara/su-id`.
-- **Vídeo de la portada:** pon el archivo en `public/video/portada.mp4` y escribe `videoPortada: "/video/portada.mp4"`.
+- **Luz, cable, plazo y envío:** están en `comunes` y valen para todas las lámparas.
+- **Fotos:** cada lámpara tiene su carpeta en `public/fotos/` (por ejemplo `public/fotos/lamas/`) con las fotos numeradas en el orden de la galería: `1.jpg` es la encendida y `2.jpg` la apagada. Para añadir una, ponla con el siguiente número y sube en 1 la cantidad de su línea `fotos`, por ejemplo de `fotosDe("lamas", 9, true)` a `fotosDe("lamas", 10, true)`.
+  `escena-encendida.jpg` y `escena-apagada.jpg` son copias de `1.jpg` y `2.jpg` recolocadas para que la lámpara coincida en la animación de encenderse.
+- **Nueva lámpara:** copia uno de los bloques `{ id: ..., }` de la lista `lamparas`, cambia sus datos y crea su carpeta de fotos. Aparece sola en la portada y tiene su propia ficha en `/lampara/su-id`.
+- **Vídeo de la portada:** está en `public/video/portada.mp4`. Para cambiarlo, sustituye el archivo con el mismo nombre. Para quitarlo, escribe `videoPortada: null`.
 
-## Publicarla gratis en Cloudflare Pages
+## Guardar los cambios en GitHub
 
-1. Sube la carpeta a un repositorio nuevo de GitHub (sin `node_modules`; el archivo `.gitignore` ya lo evita).
-2. Entra en https://dash.cloudflare.com, crea una cuenta y ve a **Workers & Pages → Crear → Pages → Conectar con Git**.
-3. Elige el repositorio y pon:
-   - Framework: **React (Vite)**
-   - Comando de compilación: `npm run build`
-   - Carpeta de salida: `dist`
-4. Pulsa **Guardar e implementar**. En un par de minutos tendrás una dirección tipo `los3deseos.pages.dev`.
+El código está en https://github.com/boluno3-gif/los3deseos-web. Los cambios que hagas en tu ordenador no llegan a GitHub hasta que los subes. En VS Code, el icono **Control de código fuente** (barra de la izquierda) muestra cuántos archivos han cambiado: escribe un mensaje que explique el cambio, pulsa **Confirmar** y luego **Sincronizar cambios**.
 
-A partir de ahí, cada vez que subas cambios a GitHub, la web se actualiza sola.
+## Publicarla en Hostinger (los3deseos.com)
+
+Cada vez que quieras publicar cambios:
+
+1. En la terminal escribe:
+   ```
+   npm run build
+   ```
+   Se crea la carpeta `dist` con la web lista para internet.
+2. Entra en **hPanel → Sitios web → los3deseos.com → Administrador de archivos** y abre `public_html`.
+3. Borra lo que haya de la versión anterior (sobre todo la carpeta `assets`) y sube **lo que hay dentro** de `dist`, no la carpeta en sí. Truco: comprime su contenido en un `.zip`, súbelo y usa **Extraer**.
+
+El archivo `.htaccess` viaja dentro de `dist`: si el Administrador de archivos no lo muestra, activa la opción de ver archivos ocultos.

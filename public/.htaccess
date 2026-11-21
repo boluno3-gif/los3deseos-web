@@ -1,0 +1,12 @@
+# Instrucciones para el servidor de Hostinger.
+# Si alguien entra directamente en una ficha (por ejemplo /lampara/lamas),
+# no existe ningún archivo con ese nombre: se envía index.html y React
+# muestra la ficha correcta. Los archivos reales (fotos, estilos…) se sirven tal cual.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+  RewriteRule ^index\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /index.html [L]
+</IfModule>
