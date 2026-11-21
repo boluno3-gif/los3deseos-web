@@ -44,7 +44,7 @@ export default function Portada() {
             <div className="hero-velo" aria-hidden="true" />
             <div className="hero-texto">
               <h1>Apagada es una escultura, encendida es otra cosa</h1>
-              <p>Cada lámpara se fabrica capa a capa cuando la pides, con luz LED regulable en tono cálido o frío.</p>
+              <p>Cada lámpara se fabrica capa a capa cuando la pides, con luz LED regulable en tres tonos: cálida, neutra o fría.</p>
               <div className="botones">
                 <a className="boton boton-claro" href="#catalogo">Elige tu lámpara</a>
                 <a className="boton boton-borde" href={tienda.etsy} target="_blank" rel="noopener">Tienda en Etsy</a>
