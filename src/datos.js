@@ -48,6 +48,48 @@ const fotosDe = (carpeta, cantidad, ajustadas = false) => {
 
 export const lamparas = [
   {
+    id: "aurora",
+    nombre: "Aurora",
+    precio: 49.9,
+    medidas: "17 × 18,8 × 17 cm",
+    etsy: "4622716539",
+    escena: {
+      apagada: "Cientos de finas estrías que giran y se ondulan alrededor de una silueta redondeada.",
+      encendida: "La luz atraviesa las ondas y crea un brillo suave, como una aurora.",
+    },
+    descripcion:
+      "Una lámpara de mesa de formas orgánicas, recorrida por finas estrías que se ondulan de arriba abajo. Apagada parece una escultura, y encendida la luz atraviesa las ondas y crea un brillo suave y envolvente. Más grande que nuestras minis: queda bien en el salón, una consola o la mesita de noche.",
+    fotos: fotosDe("aurora", 6),
+  },
+  {
+    id: "seda",
+    nombre: "Seda",
+    precio: 39.9,
+    medidas: "15 × 22 × 15 cm",
+    etsy: "4622739074",
+    escena: {
+      apagada: "Una silueta suave que se retuerce de abajo arriba, con estrías finas como la seda.",
+      encendida: "Brilla entera con una luz uniforme que crea un ambiente sereno.",
+    },
+    descripcion:
+      "Una lámpara de mesa de líneas suaves que gira sobre sí misma, con un acabado de estrías finas que recuerda a la seda, sobre una base redonda en tono madera. Apagada luce como una pieza de decoración, y encendida reparte una luz uniforme y cálida. Queda bien en el salón, el escritorio, una estantería o la mesita de noche.",
+    fotos: fotosDe("seda", 6),
+  },
+  {
+    id: "doble-ola",
+    nombre: "Doble ola",
+    precio: 44.9,
+    medidas: "11 × 22 × 11 cm",
+    etsy: "4622715284",
+    escena: {
+      apagada: "Decenas de lamas que se ondulan en doble ola de arriba abajo.",
+      encendida: "La luz se filtra entre las lamas y dibuja una trama cálida y suave.",
+    },
+    descripcion:
+      "Una lámpara de mesa en forma de columna, con decenas de lamas blancas que se ondulan en doble ola y cambian de aspecto desde cada ángulo. Apagada parece una escultura, y encendida la luz se filtra entre las lamas y dibuja una trama cálida y suave. Alta y esbelta, queda bien en el salón, una consola, el escritorio o la mesita de noche.",
+    fotos: fotosDe("doble-ola", 8),
+  },
+  {
     id: "lamas",
     nombre: "Lamas",
     precio: 44.9,
