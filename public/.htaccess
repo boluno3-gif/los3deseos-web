@@ -1,10 +1,23 @@
 # Instrucciones para el servidor de Hostinger.
-# Si alguien entra directamente en una ficha (por ejemplo /lampara/lamas),
-# no existe ningún archivo con ese nombre: se envía index.html y React
-# muestra la ficha correcta. Los archivos reales (fotos, estilos…) se sirven tal cual.
+
+# Cada lámpara tiene su página en una carpeta (por ejemplo /lampara/lamas/index.html).
+# Se sirve sin añadir una barra al final de la dirección.
+DirectorySlash Off
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
+
+  # www.los3deseos.com → los3deseos.com (una sola dirección para Google)
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+
+  # /lampara/lamas → /lampara/lamas/index.html (la página con el título y la descripción de Lamas)
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteCond %{REQUEST_FILENAME}/index.html -f
+  RewriteRule ^(.+?)/?$ /$1/index.html [L]
+
+  # Cualquier otra dirección que no sea un archivo real: se envía la portada y React decide qué mostrar
   RewriteRule ^index\.html$ - [L]
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d

@@ -61,7 +61,7 @@ export default function Escena({ lampara }) {
           <div className="escena-textos">
             <div style={{ opacity: opacidad.texto1 }}>
               <p className="antetitulo">Lámpara {lampara.nombre}</p>
-              <h1>Apagada es una escultura</h1>
+              <h2>Apagada es una escultura</h2>
               <p>{lampara.escena.apagada}</p>
             </div>
             <div style={{ opacity: opacidad.texto2 }}>

@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { tienda, lamparas } from "../datos.js";
+import { seoPortada } from "../seo.js";
 import Logo from "../componentes/Logo.jsx";
 import TarjetaLampara from "../componentes/TarjetaLampara.jsx";
 import PieDePagina from "../componentes/PieDePagina.jsx";
@@ -16,7 +17,7 @@ export default function Portada() {
   const { oferta, videoPortada, mostrarEncargos, resenas } = tienda;
 
   useEffect(() => {
-    document.title = "Los 3Deseos · Lámparas impresas en 3D en Málaga";
+    document.title = seoPortada().titulo;
   }, []);
 
   return (
@@ -61,7 +62,7 @@ export default function Portada() {
             <h2>Las lámparas</h2>
             <p>Por ahora la compra se hace en Etsy. Pronto, también aquí.</p>
           </div>
-          <div className="rejilla rejilla-dos">
+          <div className="rejilla catalogo">
             {lamparas.map((l) => <TarjetaLampara key={l.id} lampara={l} conBoton />)}
           </div>
         </section>

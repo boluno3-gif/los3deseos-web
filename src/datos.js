@@ -6,6 +6,7 @@
 
 export const tienda = {
   nombre: "Los 3Deseos",
+  web: "https://los3deseos.com",
   ciudad: "Málaga",
   correo: "impresiones.los3deseos@gmail.com",
   etsy: "https://www.etsy.com/shop/Los3Deseos",
@@ -47,6 +48,21 @@ const fotosDe = (carpeta, cantidad, ajustadas = false) => {
 };
 
 export const lamparas = [
+  {
+    id: "arbol-de-navidad",
+    nombre: "Árbol de Navidad",
+    precio: 34.9,
+    medidas: "12 × 27,5 × 12 cm",
+    etsy: "4615962377",
+    distintivo: "Navidad",
+    escena: {
+      apagada: "Un árbol en espiral con su estrella en la punta.",
+      encendida: "Encendido, ilumina la Navidad con una luz cálida.",
+    },
+    descripcion:
+      "Una lámpara con forma de árbol de Navidad en espiral, rematada con una estrella. Apagada decora como un adorno más, y encendida da una luz cálida y suave. Perfecta para el salón, la entrada o como regalo.",
+    fotos: fotosDe("arbol", 11, true),
+  },
   {
     id: "aurora",
     nombre: "Aurora",
@@ -130,21 +146,6 @@ export const lamparas = [
     descripcion:
       "Una lámpara de mesa con forma de espiral trenzada. Apagada luce como una pieza de decoración, y encendida la trama reparte una luz cálida y suave. Queda bien en la mesita de noche, una estantería o el salón.",
     fotos: fotosDe("marea", 7, true),
-  },
-  {
-    id: "arbol-de-navidad",
-    nombre: "Árbol de Navidad",
-    precio: 34.9,
-    medidas: "12 × 27,5 × 12 cm",
-    etsy: "4615962377",
-    distintivo: "Navidad",
-    escena: {
-      apagada: "Un árbol en espiral con su estrella en la punta.",
-      encendida: "Encendido, ilumina la Navidad con una luz cálida.",
-    },
-    descripcion:
-      "Una lámpara con forma de árbol de Navidad en espiral, rematada con una estrella. Apagada decora como un adorno más, y encendida da una luz cálida y suave. Perfecta para el salón, la entrada o como regalo.",
-    fotos: fotosDe("arbol", 11, true),
   },
 ];
 

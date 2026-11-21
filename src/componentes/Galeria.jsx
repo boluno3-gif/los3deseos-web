@@ -4,13 +4,13 @@ import { useRef, useState } from "react";
 // La foto grande se desliza con el dedo (o arrastrando con el ratón) a izquierda y derecha.
 // Las fotos apaisadas (más anchas que altas) se ven enteras, sin recortar.
 
-function Foto({ src }) {
+function Foto({ src, alt }) {
   const [apaisada, setApaisada] = useState(false);
   return (
     <img
       className={`vista ${apaisada ? "vista-apaisada" : ""}`}
       src={src}
-      alt=""
+      alt={alt}
       draggable="false"
       onLoad={(e) => setApaisada(e.currentTarget.naturalWidth > e.currentTarget.naturalHeight)}
     />
@@ -76,9 +76,9 @@ export default function Galeria({ lampara }) {
         aria-label={`Fotos de la lámpara ${lampara.nombre}. Desliza o usa las flechas del teclado`}
       >
         <div className="galeria-pista" style={{ transform: `translateX(calc(${-elegida * 100}% + ${arrastre ?? 0}px))` }}>
-          {fotos.map((src) => (
+          {fotos.map((src, i) => (
             <div key={src} className="galeria-foto">
-              <Foto src={src} />
+              <Foto src={src} alt={`Lámpara ${lampara.nombre} impresa en 3D, foto ${i + 1} de ${fotos.length}`} />
             </div>
           ))}
         </div>

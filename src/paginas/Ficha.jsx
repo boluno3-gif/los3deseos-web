@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { tienda, lamparas, enlaceEtsy } from "../datos.js";
 import { Enlace } from "../ruta.jsx";
+import { seoFicha } from "../seo.js";
 import Logo from "../componentes/Logo.jsx";
 import Escena from "../componentes/Escena.jsx";
 import Galeria from "../componentes/Galeria.jsx";
@@ -21,7 +22,7 @@ export default function Ficha({ lampara }) {
   ];
 
   useEffect(() => {
-    document.title = `Lámpara ${lampara.nombre} · ${tienda.nombre}`;
+    document.title = seoFicha(lampara).titulo;
   }, [lampara]);
 
   return (
@@ -40,7 +41,7 @@ export default function Ficha({ lampara }) {
           <div className="ancho ficha-rejilla">
             <Galeria key={lampara.id} lampara={lampara} />
             <div className="datos">
-              <h2>Lámpara {lampara.nombre}</h2>
+              <h1>Lámpara {lampara.nombre}</h1>
               <Precio precio={lampara.precio} etiqueta="larga" />
               <p>{lampara.descripcion}</p>
               <a className="boton" href={enlaceEtsy(lampara)} target="_blank" rel="noopener">Comprar</a>
