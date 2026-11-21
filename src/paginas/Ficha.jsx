@@ -56,7 +56,7 @@ export default function Ficha({ lampara }) {
 
         <section className="ancho seccion" aria-label="Otras lámparas">
           <h2>Otras lámparas</h2>
-          <div className="rejilla">
+          <div className="rejilla carrusel">
             {otras.map((l) => <TarjetaLampara key={l.id} lampara={l} />)}
           </div>
         </section>

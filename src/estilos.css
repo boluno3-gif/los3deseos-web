@@ -340,6 +340,22 @@ h2 { font-size: clamp(32px, 4vw, 46px); }
   .escena-contenido { flex-direction: column-reverse; justify-content: center; gap: 24px; padding-block: 72px; }
   .escena-foto { width: min(240px, 58vw); }
   .escena-textos { flex: 0 0 auto; width: 100%; height: 15rem; }
+  .datos .boton { align-self: stretch; }
+
+  /* Otras lámparas: carrusel que se desliza con el dedo */
+  .carrusel {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: min(70%, 280px);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin-inline: -24px;
+    padding-inline: 24px;
+    scroll-padding-inline: 24px;
+    scrollbar-width: none;
+  }
+  .carrusel::-webkit-scrollbar { display: none; }
+  .carrusel > * { scroll-snap-align: start; }
 }
 
 @media (prefers-reduced-motion: reduce) {
