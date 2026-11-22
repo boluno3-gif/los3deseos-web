@@ -26,3 +26,12 @@ DirectorySlash Off
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteRule . /index.html [L]
 </IfModule>
+
+# Las páginas (.html): el navegador debe preguntar siempre si hay una versión nueva antes de
+# usar la que tiene guardada. Así los cambios se ven al momento, sin tener que recargar a mano.
+# Las fotos y el programa no lo necesitan: cuando cambian, cambia su nombre o su marca.
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
