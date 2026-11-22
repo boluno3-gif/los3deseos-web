@@ -1,10 +1,10 @@
-import { tienda, euros, conDescuento } from "../datos.js";
+import { tienda, euros, conDescuento, ofertaVigente } from "../datos.js";
 
-// etiqueta: sin etiqueta, "corta" (−15 %) o "larga" (−15 % Pre Black Friday)
+// etiqueta: sin etiqueta, "corta" (−20 %) o "larga" (−20 % Black Friday)
 export default function Precio({ precio, etiqueta }) {
-  const { activa, porcentaje, nombre } = tienda.oferta;
+  const { porcentaje, nombre } = tienda.oferta;
 
-  if (!activa) {
+  if (!ofertaVigente()) {
     return <p className="precio"><b>{euros(precio)}</b></p>;
   }
 

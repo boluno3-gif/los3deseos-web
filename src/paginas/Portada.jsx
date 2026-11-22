@@ -6,6 +6,7 @@ import TarjetaLampara from "../componentes/TarjetaLampara.jsx";
 import PieDePagina from "../componentes/PieDePagina.jsx";
 import Revista from "../componentes/Revista.jsx";
 import FotosPortada from "../componentes/FotosPortada.jsx";
+import Avisos from "../componentes/Avisos.jsx";
 
 const pasos = [
   { titulo: "Eliges", texto: "El modelo, el color y el tono de la luz." },
@@ -14,7 +15,7 @@ const pasos = [
 ];
 
 export default function Portada() {
-  const { oferta, videoPortada, mostrarEncargos, resenas } = tienda;
+  const { videoPortada, mostrarEncargos, resenas } = tienda;
 
   useEffect(() => {
     document.title = seoPortada().titulo;
@@ -22,12 +23,7 @@ export default function Portada() {
 
   return (
     <div className="tema-claro">
-      {oferta.activa && (
-        <p className="aviso-oferta">
-          {oferta.nombre} {oferta.porcentaje}% de descuento
-        </p>
-      )}
-      <p className="aviso-envio">Hecho en {tienda.ciudad}. Envío gratis.</p>
+      <Avisos />
 
       <header className="ancho cabecera cabecera-centrada">
         <a href="/" className="marca"><Logo />{tienda.nombre}</a>
@@ -70,12 +66,6 @@ export default function Portada() {
             {lamparas.map((l) => <TarjetaLampara key={l.id} lampara={l} conBoton />)}
           </div>
         </section>
-
-        <div className="banda" aria-hidden="true">
-          <div className="banda-pista">
-            {Array.from({ length: 12 }, (_, i) => <span key={i}><Logo />{tienda.nombre}</span>)}
-          </div>
-        </div>
 
         <section id="taller" className="taller">
           <div className="ancho seccion">

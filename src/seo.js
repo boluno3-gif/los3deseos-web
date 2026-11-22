@@ -5,11 +5,11 @@
 //  su título, descripción, vista previa y datos de producto.
 // ─────────────────────────────────────────────────────────────
 
-import { tienda, lamparas, conDescuento, enlaceFicha } from "./datos.js";
+import { tienda, lamparas, conDescuento, enlaceFicha, ofertaVigente } from "./datos.js";
 
 const absoluta = (ruta) => tienda.web + ruta;
 const dias = ({ min, max }) => ({ "@type": "QuantitativeValue", minValue: min, maxValue: max, unitCode: "DAY" });
-const precioActual = (lampara) => (tienda.oferta.activa ? conDescuento(lampara.precio) : lampara.precio);
+const precioActual = (lampara) => (ofertaVigente() ? conDescuento(lampara.precio) : lampara.precio);
 
 // Recorta un texto a unos 155 caracteres (lo que Google suele mostrar):
 // frases completas mientras quepan y, si así queda muy corto, cortando sin partir palabras
@@ -80,6 +80,7 @@ export function seoFicha(lampara) {
         url,
         price: precioActual(lampara).toFixed(2),
         priceCurrency: "EUR",
+        ...(ofertaVigente() && { priceValidUntil: tienda.oferta.hasta }), // el precio rebajado vale hasta ese día
         availability: "https://schema.org/InStock",
         itemCondition: "https://schema.org/NewCondition",
         seller: organizacion,

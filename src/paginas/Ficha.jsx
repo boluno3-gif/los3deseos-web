@@ -1,5 +1,5 @@
-import { useEffect } from "react";
-import { tienda, lamparas, enlaceEtsy } from "../datos.js";
+import { useEffect, useRef } from "react";
+import { tienda, lamparas, preguntas, enlaceEtsy, entregaEstimada, avisoNavidad, fechaBonita } from "../datos.js";
 import { Enlace } from "../ruta.jsx";
 import { seoFicha } from "../seo.js";
 import Logo from "../componentes/Logo.jsx";
@@ -7,10 +7,22 @@ import Galeria from "../componentes/Galeria.jsx";
 import Precio from "../componentes/Precio.jsx";
 import TarjetaLampara from "../componentes/TarjetaLampara.jsx";
 import PieDePagina from "../componentes/PieDePagina.jsx";
+import Icono from "../componentes/Icono.jsx";
+import BarraCompra from "../componentes/BarraCompra.jsx";
 
 export default function Ficha({ lampara }) {
   const { comunes, fabricacion, envio, devolucion } = tienda;
   const otras = lamparas.filter((l) => l.id !== lampara.id);
+  const boton = useRef(null); // el botón de comprar principal (lo vigila la barra del móvil)
+  const entrega = entregaEstimada();
+  // Lo que más convence, pegado al botón de comprar
+  const ventajas = [
+    ["envio", `${envio.gratis ? "Envío gratis. " : ""}Recíbela entre el ${entrega.desde} y el ${entrega.hasta}`],
+    avisoNavidad() && ["regalo", `Pide antes del ${fechaBonita(tienda.navidad.pedirAntesDe)} y llega antes de Nochebuena`],
+    ["devolucion", `${devolucion.dias} días de devolución`],
+    ["lugar", `Hecha a mano en ${tienda.ciudad}`],
+    ["candado", "Pago seguro en Etsy"],
+  ].filter(Boolean);
   const datos = [
     ["Medidas", lampara.medidas],
     ["Material", comunes.material],
@@ -42,13 +54,30 @@ export default function Ficha({ lampara }) {
               <h1>Lámpara {lampara.nombre}</h1>
               <Precio precio={lampara.precio} etiqueta="larga" />
               <p>{lampara.descripcion}</p>
-              <a className="boton" href={enlaceEtsy(lampara)} target="_blank" rel="noopener">Comprar</a>
+              <a ref={boton} className="boton" href={enlaceEtsy(lampara)} target="_blank" rel="noopener">Comprar en Etsy</a>
+              <ul className="ventajas">
+                {ventajas.map(([icono, texto]) => <li key={icono}><Icono nombre={icono} />{texto}</li>)}
+              </ul>
               <dl>
                 {datos.map(([nombre, valor]) => (
                   <div key={nombre}><dt>{nombre}</dt><dd>{valor}</dd></div>
                 ))}
               </dl>
-              <p className="nota">Por ahora la compra se hace en Etsy. Pronto, también aquí.</p>
+            </div>
+          </div>
+        </section>
+
+        <section className="preguntas-fondo" aria-label="Preguntas frecuentes">
+          <div className="ancho seccion">
+            <h2>Preguntas frecuentes</h2>
+            {/* Cada pregunta se abre y se cierra al tocarla */}
+            <div className="preguntas">
+              {preguntas.map(({ pregunta, respuesta }) => (
+                <details key={pregunta}>
+                  <summary>{pregunta}</summary>
+                  <p>{respuesta}</p>
+                </details>
+              ))}
             </div>
           </div>
         </section>
@@ -62,6 +91,7 @@ export default function Ficha({ lampara }) {
       </main>
 
       <PieDePagina />
+      <BarraCompra key={lampara.id} lampara={lampara} boton={boton} />
     </div>
   );
 }

@@ -14,14 +14,21 @@ export const tienda = {
   etsy: "https://www.etsy.com/shop/Los3Deseos",
   instagram: { usuario: "@los3deseos_", enlace: "https://www.instagram.com/los3deseos_/" },
 
-  // Oferta: cambia "activa" a false para quitarla de toda la web
-  oferta: { activa: true, porcentaje: 15, nombre: "Pre Black Friday" },
+  // Oferta: sale en toda la web del día "desde" al día "hasta" (incluidos); fuera de esas fechas no sale.
+  // Para quitarla antes, cambia "activa" a false. Pon el mismo descuento en Etsy.
+  oferta: { activa: true, porcentaje: 20, nombre: "Black Friday", desde: "2026-11-23", hasta: "2026-12-01" },
+
+  // Navidad: hasta ese día (incluido) se avisa de que, pidiendo antes, llega antes de Nochebuena
+  navidad: { pedirAntesDe: "2026-12-10" },
+
+  // Festivos en toda España (ni se fabrica ni hay reparto): para calcular la fecha de entrega
+  festivos: ["2026-12-08", "2026-12-25", "2027-01-01", "2027-01-06"],
 
   // Datos iguales para todas las lámparas
   comunes: {
     material: "PLA",
     luz: "LED regulable en 3 tonos: cálida (3000 K), neutra (4000 K) o fría (6400 K)",
-    cable: "Cable USB de 5 V: se enchufa a un cargador USB o a un puerto USB",
+    cable: "Cable USB de 5 V con adaptador de enchufe incluido: a la pared o a cualquier puerto USB",
   },
 
   // Plazos y devoluciones (igual que en Etsy). Se usan en las fichas y en los datos para Google.
@@ -38,6 +45,42 @@ export const tienda = {
     // { texto: "Reseña real de Etsy", nombre: "Nombre", lampara: "Lamas" },
   ],
 };
+
+// Preguntas frecuentes: salen en todas las fichas, en este orden
+export const preguntas = [
+  {
+    pregunta: "¿Cómo se enciende y se cambia el tono de luz?",
+    respuesta: "Con el mando que lleva el cable: la enciendes y la apagas, eliges luz cálida, neutra o fría y subes o bajas la intensidad.",
+  },
+  {
+    pregunta: "¿Viene con enchufe?",
+    respuesta: "Sí. Lleva cable USB de 5 V y adaptador de enchufe, así que puedes conectarla a la pared o a cualquier puerto USB, como el del ordenador.",
+  },
+  {
+    pregunta: "¿Se calienta?",
+    respuesta: "No. La luz es LED de bajo consumo, que apenas da calor, así que la lámpara no se calienta aunque esté encendida muchas horas.",
+  },
+  {
+    pregunta: "¿Puedo dejarla encendida toda la noche?",
+    respuesta: "Sí. Gasta muy poco y no se calienta, así que sirve como luz de compañía en la mesita de noche.",
+  },
+  {
+    pregunta: "¿Es frágil?",
+    respuesta: "Está impresa en PLA, un material rígido y resistente para el uso diario. Como cualquier pieza de decoración, mejor que no se caiga al suelo. Te llega revisada y bien embalada.",
+  },
+  {
+    pregunta: "¿Cómo se limpia?",
+    respuesta: "Con un paño seco o un plumero. Sin agua ni productos de limpieza, para no dañar el acabado.",
+  },
+  {
+    pregunta: "¿Puedo enviarla como regalo?",
+    respuesta: "Sí. Al comprar en Etsy, pon la dirección de la persona a la que se la regalas y marca la opción de regalo.",
+  },
+  {
+    pregunta: "¿Y si no me convence?",
+    respuesta: `Tienes ${tienda.devolucion.dias} días para devolverla${tienda.devolucion.pagaCliente ? " (el envío de vuelta corre de tu cuenta)" : ""}. Escríbenos por Etsy y te decimos cómo hacerlo.`,
+  },
+];
 
 // Cada lámpara. Fotos: cada lámpara tiene su carpeta en public/fotos/ con las fotos
 // numeradas en el orden de la galería: 1.jpg es la encendida y 2.jpg la apagada.
@@ -172,6 +215,30 @@ export const euros = (cantidad) => formato.format(cantidad);
 // Precio con descuento, redondeado hacia abajo al céntimo, igual que Etsy
 export const conDescuento = (precio) =>
   Math.floor((Math.round(precio * 100) * (100 - tienda.oferta.porcentaje)) / 100) / 100;
+
+// Fechas: "2026-12-01" (como se escriben arriba) ↔ fecha del calendario de quien visita la web
+const dia = (fecha) => fecha.toLocaleDateString("sv-SE"); // da "2026-12-01"
+const hoy = () => dia(new Date());
+export const fechaBonita = (texto) =>
+  new Date(`${texto}T12:00`).toLocaleDateString("es-ES", { day: "numeric", month: "long" }); // "1 de diciembre"
+
+export const ofertaVigente = () => tienda.oferta.activa && tienda.oferta.desde <= hoy() && hoy() <= tienda.oferta.hasta;
+export const avisoNavidad = () => hoy() <= tienda.navidad.pedirAntesDe;
+
+// Entrega estimada si se pide hoy: fabricación + envío, contando solo días laborables
+function enDiasLaborables(dias) {
+  const fecha = new Date();
+  while (dias > 0) {
+    fecha.setDate(fecha.getDate() + 1);
+    const finDeSemana = fecha.getDay() === 0 || fecha.getDay() === 6;
+    if (!finDeSemana && !tienda.festivos.includes(dia(fecha))) dias--;
+  }
+  return fechaBonita(dia(fecha));
+}
+export const entregaEstimada = () => {
+  const { fabricacion, envio } = tienda;
+  return { desde: enDiasLaborables(fabricacion.min + envio.min), hasta: enDiasLaborables(fabricacion.max + envio.max) };
+};
 
 export const enlaceEtsy = (lampara) => `https://www.etsy.com/es/listing/${lampara.etsy}`;
 export const enlaceFicha = (lampara) => `/lampara/${lampara.id}`;

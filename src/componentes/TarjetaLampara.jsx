@@ -29,7 +29,7 @@ export default function TarjetaLampara({ lampara, conBoton = false, anchoFoto = 
       </div>
       {conBoton && (
         <a className="boton boton-oscuro" href={enlaceEtsy(lampara)} target="_blank" rel="noopener">
-          Comprar
+          Comprar en Etsy
         </a>
       )}
     </article>

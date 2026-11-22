@@ -32,7 +32,9 @@ Web de lámparas impresas en 3D, hecha con React + Vite.
 
 ## Cambios habituales (todos en `src/datos.js`)
 
-- **Quitar la oferta:** cambia `activa: true` por `activa: false`.
+- **Oferta:** sale sola entre las fechas `desde` y `hasta` (por ejemplo `"2026-12-01"`) y se quita sola al terminar. Para quitarla antes, cambia `activa: true` por `activa: false`. Pon siempre el mismo descuento en Etsy.
+- **Preguntas frecuentes:** están en la lista `preguntas` y salen en todas las fichas. Para añadir una, copia un bloque `{ pregunta: ..., respuesta: ... }`.
+- **Navidad:** hasta la fecha `pedirAntesDe` se avisa de que, pidiendo antes, llega antes de Nochebuena. La fecha de entrega de cada ficha se calcula sola con los plazos y los `festivos`.
 - **Cambiar un precio:** cambia `precio: 34.9` (con punto, no con coma).
 - **Material, luz y cable:** están en `comunes` y valen para todas las lámparas.
 - **Plazos y devoluciones:** `fabricacion`, `envio` y `devolucion` (en números de días). Si los cambias en Etsy, cámbialos también aquí: salen en las fichas y en los datos que lee Google.
