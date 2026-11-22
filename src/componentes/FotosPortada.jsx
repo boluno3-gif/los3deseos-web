@@ -80,20 +80,19 @@ export default function FotosPortada() {
           // La de la izquierda va más baja que la de la derecha, como en el diseño original
           const bajada = d < 0 ? Math.min(-d, 1) * 40 : Math.min(d, 1) * 20;
           return (
-            <img
+            <div
               key={i}
-              src={l.fotos.encendida}
-              srcSet={tamanos(l.fotos.encendida)}
-              sizes="160px"
-              alt=""
-              draggable="false"
+              className="hero-foto"
               style={{
                 left: `calc(50% + ${d} * var(--paso))`,
                 transform: `translate(-50%, calc(-50% + ${bajada}px)) scale(${1 - 0.16 * lejos})`,
                 opacity: Math.max(0, Math.min(1, 1.6 - Math.abs(d))),
                 zIndex: 10 - Math.round(Math.abs(d)),
               }}
-            />
+            >
+              {/* sizes: 160px de marco por el zoom de .de-cerca */}
+              <img className="de-cerca" src={l.fotos.encendida} srcSet={tamanos(l.fotos.encendida)} sizes="272px" alt="" draggable="false" />
+            </div>
           );
         })}
       </div>

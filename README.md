@@ -11,7 +11,7 @@ Web de lámparas impresas en 3D, hecha con React + Vite.
 | `src/estilos.css` | Colores, tamaños y diseño |
 | `src/paginas/Portada.jsx` | La página de inicio |
 | `src/paginas/Ficha.jsx` | La plantilla de las fichas (una sola para todas las lámparas) |
-| `src/componentes/` | Piezas que se repiten: tarjeta, precio, galería, escena que se enciende, rueda de fotos de la portada, revista, pie de página, logo |
+| `src/componentes/` | Piezas que se repiten: tarjeta, precio, galería con la lámpara que se enciende, rueda de fotos de la portada, revista, pie de página, logo |
 | `public/.htaccess` | Hace que las fichas funcionen en Hostinger al entrar por enlace directo. No lo borres |
 
 ## Abrirla en tu ordenador (la primera vez)
@@ -36,8 +36,9 @@ Web de lámparas impresas en 3D, hecha con React + Vite.
 - **Cambiar un precio:** cambia `precio: 34.9` (con punto, no con coma).
 - **Material, luz y cable:** están en `comunes` y valen para todas las lámparas.
 - **Plazos y devoluciones:** `fabricacion`, `envio` y `devolucion` (en números de días). Si los cambias en Etsy, cámbialos también aquí: salen en las fichas y en los datos que lee Google.
-- **Fotos:** cada lámpara tiene su carpeta en `public/fotos/` (por ejemplo `public/fotos/lamas/`) con las fotos numeradas en el orden de la galería: `1.jpg` es la encendida y `2.jpg` la apagada. Para añadir una, ponla con el siguiente número y sube en 1 la cantidad de su línea `fotos`, por ejemplo de `fotosDe("lamas", 9, true)` a `fotosDe("lamas", 10, true)`.
-  `escena-encendida.jpg` y `escena-apagada.jpg` son copias de `1.jpg` y `2.jpg` recolocadas para que la lámpara coincida en la animación de encenderse.
+- **Fotos:** cada lámpara tiene su carpeta en `public/fotos/` (por ejemplo `public/fotos/lamas/`) con las fotos numeradas en el orden de la galería: `1.jpg` es la encendida y `2.jpg` la apagada. Para añadir una, ponla con el siguiente número y sube en 1 la cantidad de su línea `fotos`, por ejemplo de `fotosDe("lamas", 19)` a `fotosDe("lamas", 20)`.
+  La animación de la ficha pasa de `2.jpg` a `1.jpg`, así que las dos tienen que estar hechas desde el mismo sitio (como las de Etsy).
+  En el catálogo, `cerca` acerca la foto de una lámpara y `bajar` la sube o la baja, para igualar las bases.
 - **Nueva lámpara:** copia uno de los bloques `{ id: ..., }` de la lista `lamparas`, cambia sus datos y crea su carpeta de fotos. Aparece sola en la portada y tiene su propia ficha en `/lampara/su-id`.
 - **Vídeo de la portada:** está en `public/video/portada.mp4`. Para cambiarlo, sustituye el archivo con el mismo nombre. Para quitarlo, escribe `videoPortada: null`.
 

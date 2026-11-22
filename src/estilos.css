@@ -169,14 +169,16 @@ h2, .datos h1 { font-size: clamp(32px, 4vw, 46px); }
   touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: pointer;
 }
 .hero-fotos-pista.arrastrando { cursor: grabbing; }
-.hero-fotos img {
+/* Cada foto va en un marco que gira; dentro, la foto ampliada con .de-cerca */
+.hero-foto {
   position: absolute; top: 42%;
-  width: min(160px, 28vw); aspect-ratio: 3 / 4; object-fit: cover;
+  width: min(160px, 28vw); aspect-ratio: 3 / 4; overflow: hidden;
   border-radius: 14px; box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
   transition: left 0.6s cubic-bezier(0.3, 0.7, 0.3, 1), transform 0.6s cubic-bezier(0.3, 0.7, 0.3, 1), opacity 0.4s;
-  -webkit-user-drag: none; pointer-events: none;
+  pointer-events: none;
 }
-.hero-fotos-pista.arrastrando img { transition: none; }
+.hero-foto img { width: 100%; height: 100%; object-fit: cover; -webkit-user-drag: none; }
+.hero-fotos-pista.arrastrando .hero-foto { transition: none; }
 /* Flechas clarita y difuminadas: solo una pista de que las fotos giran */
 .hero-flechas { position: relative; display: flex; justify-content: center; gap: 56px; }
 .hero-flechas button {
@@ -190,8 +192,10 @@ h2, .datos h1 { font-size: clamp(32px, 4vw, 46px); }
 
 .tarjeta { display: flex; flex-direction: column; gap: 12px; }
 .tarjeta-foto { position: relative; display: block; aspect-ratio: 4 / 5; border-radius: 20px; overflow: hidden; background: var(--tarjeta); }
-.tarjeta-foto img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
-.tarjeta-foto:hover img { transform: scale(1.04); }
+/* --cerca: zoom de la foto en la tarjeta, para que la lámpara se vea más grande (1 = foto entera)
+   --bajar: mueve la foto hacia abajo (o hacia arriba si es negativo), para igualar la altura de las bases */
+.tarjeta-foto img { --cerca: 1.4; --bajar: 0%; width: 100%; height: 100%; object-fit: cover; transform: translateY(var(--bajar)) scale(var(--cerca)); transform-origin: 50% 43%; transition: transform 0.4s ease; }
+.tarjeta-foto:hover img { transform: translateY(var(--bajar)) scale(calc(var(--cerca) * 1.04)); }
 .tarjeta-titulo { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
 .tarjeta h3 { font-size: 21px; }
 .tarjeta .precio { flex-wrap: nowrap; white-space: nowrap; }
@@ -224,7 +228,10 @@ h2, .datos h1 { font-size: clamp(32px, 4vw, 46px); }
 /* ─── 5. Ficha ────────────────────────────────────────────── */
 
 /* Primera foto de la galería: la lámpara apagada con la encendida encima, que va apareciendo */
-.encendido { position: absolute; inset: 0; background: #0E0D0C; }
+.encendido { position: absolute; inset: 0; overflow: hidden; background: #0E0D0C; }
+/* Foto ampliada para que la lámpara llene el cuadro: primera foto de la ficha (y su miniatura)
+   y fotos que giran en la portada */
+.de-cerca { transform: scale(1.7); transform-origin: 50% 47%; }
 .encendido > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .destello { background: radial-gradient(circle at 50% 42%, rgba(255, 214, 160, 0.55), transparent 60%); mix-blend-mode: screen; pointer-events: none; }
 .encendido > .encendido-aviso {
@@ -356,7 +363,7 @@ h2, .datos h1 { font-size: clamp(32px, 4vw, 46px); }
 
 @media (prefers-reduced-motion: reduce) {
   .galeria-pista { transition: none; }
-  .hero-fotos img { transition: none; }
+  .hero-foto { transition: none; }
   .banda-pista { animation: none; }
   .tarjeta-foto img { transition: none; }
 }

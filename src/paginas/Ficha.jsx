@@ -29,8 +29,8 @@ export default function Ficha({ lampara }) {
     <div className="tema-oscuro">
       <header className="cabecera-ficha">
         <div className="ancho cabecera">
+          <Enlace a="/" className="volver">← Volver</Enlace>
           <Enlace a="/" className="marca"><Logo alto={22} />{tienda.nombre}</Enlace>
-          <Enlace a="/" className="volver">← Todas las lámparas</Enlace>
         </div>
       </header>
 
@@ -56,7 +56,7 @@ export default function Ficha({ lampara }) {
         <section className="ancho seccion" aria-label="Otras lámparas">
           <h2>Otras lámparas</h2>
           <div className="rejilla carrusel">
-            {otras.map((l) => <TarjetaLampara key={l.id} lampara={l} anchoFoto="(max-width: 820px) 70vw, 400px" />)}
+            {otras.map((l) => <TarjetaLampara key={l.id} lampara={l} anchoFoto="(max-width: 820px) 100vw, 560px" />)}
           </div>
         </section>
       </main>
