@@ -4,6 +4,8 @@
 //  textos y fotos. El resto de archivos solo lo lee.
 // ─────────────────────────────────────────────────────────────
 
+import { conMarca } from "./fotos.js";
+
 export const tienda = {
   nombre: "Los 3Deseos",
   web: "https://los3deseos.com",
@@ -46,9 +48,10 @@ export const tienda = {
 // En el catálogo (opcionales): "cerca" es el zoom de su foto (si no se pone, 1.4) y "bajar" la
 // mueve hacia abajo, en % de la tarjeta (negativo, hacia arriba), para igualar la altura de las bases.
 const fotosDe = (carpeta, cantidad, ajustadas = false) => {
-  const lista = Array.from({ length: cantidad }, (_, i) => `/fotos/${carpeta}/${i + 1}.jpg`);
+  const foto = (nombre) => conMarca(`/fotos/${carpeta}/${nombre}.jpg`); // con su marca, ver fotos.js
+  const lista = Array.from({ length: cantidad }, (_, i) => foto(i + 1));
   const escena = ajustadas
-    ? { encendida: `/fotos/${carpeta}/escena-encendida.jpg`, apagada: `/fotos/${carpeta}/escena-apagada.jpg` }
+    ? { encendida: foto("escena-encendida"), apagada: foto("escena-apagada") }
     : { encendida: lista[0], apagada: lista[1] };
   return { encendida: lista[0], apagada: lista[1], galeria: lista, escena };
 };

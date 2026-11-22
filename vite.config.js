@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { defineConfig } from "vite";
@@ -6,20 +7,22 @@ import { paginas, cabecera } from "./src/seo.js";
 import { tienda } from "./src/datos.js";
 import { ANCHOS, version } from "./src/fotos.js";
 
-// Fotos ligeras: al arrancar o compilar, cada foto de public/fotos/ que no tenga todavía
-// sus versiones pequeñas (1-300.jpg, 1-600.jpg) las recibe. Solo se crean las que faltan.
-function fotosLigeras() {
+// Fotos: al arrancar o compilar, para cada foto grande de public/fotos/:
+// - crea sus versiones pequeñas (1-300.jpg, 1-600.jpg) si faltan o son más viejas que la foto;
+// - calcula su marca (un código sacado de su contenido) que src/fotos.js añade a su dirección.
+function fotos() {
   return {
-    name: "fotos-ligeras",
-    async buildStart() {
-      let sharp;
-      try { sharp = (await import("sharp")).default; } catch { return; } // sin sharp, se usan las ya creadas
+    name: "fotos",
+    async config() {
       const carpeta = path.resolve("public/fotos");
-      const fotos = fs.readdirSync(carpeta, { recursive: true })
+      const grandes = fs.readdirSync(carpeta, { recursive: true })
         .map((f) => path.join(carpeta, f))
         .filter((f) => f.endsWith(".jpg") && !/-\d+\.jpg$/.test(f));
+
+      let sharp = null;
+      try { sharp = (await import("sharp")).default; } catch {} // sin sharp, se usan las ya creadas
       let creadas = 0;
-      for (const foto of fotos) {
+      for (const foto of sharp ? grandes : []) {
         for (const ancho of ANCHOS) {
           const destino = version(foto, ancho);
           if (fs.existsSync(destino) && fs.statSync(destino).mtimeMs >= fs.statSync(foto).mtimeMs) continue;
@@ -28,6 +31,12 @@ function fotosLigeras() {
         }
       }
       if (creadas) console.log(`Fotos ligeras: ${creadas} versiones nuevas creadas`);
+
+      const huellas = Object.fromEntries(grandes.map((foto) => [
+        "/fotos/" + path.relative(carpeta, foto).split(path.sep).join("/"),
+        crypto.createHash("md5").update(fs.readFileSync(foto)).digest("hex").slice(0, 8),
+      ]));
+      return { define: { __HUELLAS_FOTOS__: JSON.stringify(huellas) } };
     },
   };
 }
@@ -66,5 +75,5 @@ function seo() {
 }
 
 export default defineConfig({
-  plugins: [react(), seo(), fotosLigeras()],
+  plugins: [react(), seo(), fotos()],
 });
