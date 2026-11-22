@@ -34,7 +34,8 @@ Web de lámparas impresas en 3D, hecha con React + Vite.
 
 - **Quitar la oferta:** cambia `activa: true` por `activa: false`.
 - **Cambiar un precio:** cambia `precio: 34.9` (con punto, no con coma).
-- **Luz, cable, plazo y envío:** están en `comunes` y valen para todas las lámparas.
+- **Material, luz y cable:** están en `comunes` y valen para todas las lámparas.
+- **Plazos y devoluciones:** `fabricacion`, `envio` y `devolucion` (en números de días). Si los cambias en Etsy, cámbialos también aquí: salen en las fichas y en los datos que lee Google.
 - **Fotos:** cada lámpara tiene su carpeta en `public/fotos/` (por ejemplo `public/fotos/lamas/`) con las fotos numeradas en el orden de la galería: `1.jpg` es la encendida y `2.jpg` la apagada. Para añadir una, ponla con el siguiente número y sube en 1 la cantidad de su línea `fotos`, por ejemplo de `fotosDe("lamas", 9, true)` a `fotosDe("lamas", 10, true)`.
   `escena-encendida.jpg` y `escena-apagada.jpg` son copias de `1.jpg` y `2.jpg` recolocadas para que la lámpara coincida en la animación de encenderse.
 - **Nueva lámpara:** copia uno de los bloques `{ id: ..., }` de la lista `lamparas`, cambia sus datos y crea su carpeta de fotos. Aparece sola en la portada y tiene su propia ficha en `/lampara/su-id`.

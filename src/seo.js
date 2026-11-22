@@ -8,6 +8,7 @@
 import { tienda, lamparas, conDescuento, enlaceFicha } from "./datos.js";
 
 const absoluta = (ruta) => tienda.web + ruta;
+const dias = ({ min, max }) => ({ "@type": "QuantitativeValue", minValue: min, maxValue: max, unitCode: "DAY" });
 const precioActual = (lampara) => (tienda.oferta.activa ? conDescuento(lampara.precio) : lampara.precio);
 
 // Recorta un texto a unos 155 caracteres (lo que Google suele mostrar):
@@ -84,8 +85,21 @@ export function seoFicha(lampara) {
         seller: organizacion,
         shippingDetails: {
           "@type": "OfferShippingDetails",
-          shippingRate: { "@type": "MonetaryAmount", value: 0, currency: "EUR" },
+          ...(tienda.envio.gratis && { shippingRate: { "@type": "MonetaryAmount", value: 0, currency: "EUR" } }),
           shippingDestination: { "@type": "DefinedRegion", addressCountry: "ES" },
+          deliveryTime: {
+            "@type": "ShippingDeliveryTime",
+            handlingTime: dias(tienda.fabricacion),
+            transitTime: dias(tienda.envio),
+          },
+        },
+        hasMerchantReturnPolicy: {
+          "@type": "MerchantReturnPolicy",
+          applicableCountry: "ES",
+          returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+          merchantReturnDays: tienda.devolucion.dias,
+          returnMethod: "https://schema.org/ReturnByMail",
+          returnFees: tienda.devolucion.pagaCliente ? "https://schema.org/ReturnShippingFees" : "https://schema.org/FreeReturn",
         },
       },
     },

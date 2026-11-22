@@ -15,14 +15,17 @@ export const tienda = {
   // Oferta: cambia "activa" a false para quitarla de toda la web
   oferta: { activa: true, porcentaje: 15, nombre: "Pre Black Friday" },
 
-  // Datos iguales para todas las lámparas (sustituye lo que va entre corchetes)
+  // Datos iguales para todas las lámparas
   comunes: {
     material: "PLA",
     luz: "LED regulable en 3 tonos: cálida (3000 K), neutra (4000 K) o fría (6400 K)",
     cable: "Cable USB de 5 V: se enchufa a un cargador USB o a un puerto USB",
-    plazo: "se fabrica en 2-3 días",
-    envio: "Gratis",
   },
+
+  // Plazos y devoluciones (igual que en Etsy). Se usan en las fichas y en los datos para Google.
+  fabricacion: { min: 3, max: 5 },           // días laborables desde que se pide
+  envio: { gratis: true, min: 2, max: 4 },   // días laborables con Correos, en España
+  devolucion: { dias: 30, pagaCliente: true }, // el cliente paga el envío de la devolución
 
   // Vídeo de fondo de la portada: pon el archivo en public/video/ y escribe "/video/portada.mp4"
   videoPortada: "/video/portada.mp4",

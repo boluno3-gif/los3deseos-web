@@ -10,15 +10,16 @@ import TarjetaLampara from "../componentes/TarjetaLampara.jsx";
 import PieDePagina from "../componentes/PieDePagina.jsx";
 
 export default function Ficha({ lampara }) {
-  const { comunes } = tienda;
+  const { comunes, fabricacion, envio, devolucion } = tienda;
   const otras = lamparas.filter((l) => l.id !== lampara.id);
   const datos = [
     ["Medidas", lampara.medidas],
     ["Material", comunes.material],
     ["Luz", comunes.luz],
     ["Cable y enchufe", comunes.cable],
-    ["Fabricación", `Por encargo en ${tienda.ciudad}, ${comunes.plazo}`],
-    ["Envío", comunes.envio],
+    ["Fabricación", `Por encargo en ${tienda.ciudad}, entre ${fabricacion.min} y ${fabricacion.max} días laborables`],
+    ["Envío", `${envio.gratis ? "Gratis en España" : "En España"}, entre ${envio.min} y ${envio.max} días laborables`],
+    ["Devoluciones", `${devolucion.dias} días${devolucion.pagaCliente ? " (el envío de vuelta lo paga el cliente)" : ""}`],
   ];
 
   useEffect(() => {
