@@ -1,7 +1,9 @@
 import { useRef, useState } from "react";
 import { tamanos, version } from "../fotos.js";
+import Encendido from "./Encendido.jsx";
 
 // Galería de la ficha: foto grande y miniaturas de todas las fotos de la lámpara.
+// La primera foto es la animación de la lámpara encendiéndose (Encendido.jsx).
 // La foto grande se desliza con el dedo (o arrastrando con el ratón) a izquierda y derecha.
 // Las fotos apaisadas (más anchas que altas) se ven enteras, sin recortar.
 
@@ -81,7 +83,9 @@ export default function Galeria({ lampara }) {
         <div className="galeria-pista" style={{ transform: `translateX(calc(${-elegida * 100}% + ${arrastre ?? 0}px))` }}>
           {fotos.map((src, i) => (
             <div key={src} className="galeria-foto">
-              <Foto src={src} alt={`Lámpara ${lampara.nombre} impresa en 3D, foto ${i + 1} de ${fotos.length}`} />
+              {i === 0
+                ? <Encendido lampara={lampara} />
+                : <Foto src={src} alt={`Lámpara ${lampara.nombre} impresa en 3D, foto ${i + 1} de ${fotos.length}`} />}
             </div>
           ))}
         </div>

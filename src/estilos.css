@@ -105,7 +105,7 @@ h2, .datos h1 { font-size: clamp(32px, 4vw, 46px); }
 .precio b { color: var(--precio); }
 .precio s { font-size: 0.85em; font-weight: 500; color: var(--tenue); }
 .precio span { font-size: 13px; padding: 2px 10px; border-radius: 999px; background: #B5583A; color: #FFF8F1; }
-.datos .precio b, .escena .precio b { font-size: 26px; }
+.datos .precio b { font-size: 26px; }
 
 /* ─── 3. Cabecera y avisos ────────────────────────────────── */
 
@@ -223,24 +223,15 @@ h2, .datos h1 { font-size: clamp(32px, 4vw, 46px); }
 
 /* ─── 5. Ficha ────────────────────────────────────────────── */
 
-.escena { position: relative; height: 220vh; }
-.escena-fija { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
-.escena-fondo { position: absolute; inset: 0; background: radial-gradient(circle at 68% 50%, #4A2E18, var(--calido) 45%); }
-.escena-contenido { position: relative; height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 48px; }
-.escena h1, .escena h2 { font-size: clamp(34px, 5vw, 58px); }
-.escena-textos { position: relative; flex: 1 1 0; min-width: 0; height: 20rem; }
-.escena-textos > div { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 14px; }
-.escena-textos p:not(.antetitulo, .precio) { color: var(--apagado); max-width: 26em; }
-.escena-foto { position: relative; flex: 0 0 auto; width: min(400px, 40vw); aspect-ratio: 365 / 562; border-radius: 999px 999px 24px 24px; overflow: hidden; background: #0E0D0C; }
-.escena-foto > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.destello { background: radial-gradient(circle at 50% 42%, rgba(255, 214, 160, 0.55), transparent 60%); mix-blend-mode: screen; }
-.escena-barra { position: absolute; left: 0; right: 0; bottom: calc(28px + env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; gap: 16px; font-size: 13px; color: var(--tenue); }
-.pista { flex: 1; height: 2px; background: var(--linea); }
-.pista span { display: block; height: 100%; background: var(--dorado); }
-
-/* Fotos que aún no existen: se imitan a partir de la encendida */
-.efecto-apagada { filter: brightness(0.42) saturate(0.15) contrast(1.15) hue-rotate(185deg) saturate(0.6); }
-.efecto-detalle { transform: scale(1.6); transform-origin: 40% 30%; }
+/* Primera foto de la galería: la lámpara apagada con la encendida encima, que va apareciendo */
+.encendido { position: absolute; inset: 0; background: #0E0D0C; }
+.encendido > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.destello { background: radial-gradient(circle at 50% 42%, rgba(255, 214, 160, 0.55), transparent 60%); mix-blend-mode: screen; pointer-events: none; }
+.encendido > .encendido-aviso {
+  inset: auto 0 18px; width: auto; height: auto; margin-inline: auto; justify-self: center;
+  max-width: max-content; padding: 6px 14px; border-radius: 999px;
+  background: rgba(20, 16, 13, 0.6); color: var(--crema); font-size: 13px; font-weight: 700; pointer-events: none;
+}
 
 .ficha { background: var(--calido); padding-block: 88px; }
 .ficha-rejilla { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 48px; align-items: start; }
@@ -345,9 +336,6 @@ h2, .datos h1 { font-size: clamp(32px, 4vw, 46px); }
   .catalogo .tarjeta h3 { font-size: 18px; }
   .hero-texto { padding: 48px 28px; }
   .hero-fotos { padding-block: 8px 24px; }
-  .escena-contenido { flex-direction: column-reverse; justify-content: center; gap: 24px; padding-block: 72px; }
-  .escena-foto { width: min(240px, 58vw); }
-  .escena-textos { flex: 0 0 auto; width: 100%; height: 15rem; }
   .datos .boton { align-self: stretch; }
 
   /* Otras lámparas: carrusel que se desliza con el dedo */
@@ -371,6 +359,4 @@ h2, .datos h1 { font-size: clamp(32px, 4vw, 46px); }
   .hero-fotos img { transition: none; }
   .banda-pista { animation: none; }
   .tarjeta-foto img { transition: none; }
-  .escena { height: auto; }
-  .escena-fija { position: relative; }
 }

@@ -3,7 +3,6 @@ import { tienda, lamparas, enlaceEtsy } from "../datos.js";
 import { Enlace } from "../ruta.jsx";
 import { seoFicha } from "../seo.js";
 import Logo from "../componentes/Logo.jsx";
-import Escena from "../componentes/Escena.jsx";
 import Galeria from "../componentes/Galeria.jsx";
 import Precio from "../componentes/Precio.jsx";
 import TarjetaLampara from "../componentes/TarjetaLampara.jsx";
@@ -36,8 +35,6 @@ export default function Ficha({ lampara }) {
       </header>
 
       <main>
-        <Escena key={lampara.id} lampara={lampara} />
-
         <section className="ficha" aria-label="Detalles de la lámpara">
           <div className="ancho ficha-rejilla">
             <Galeria key={lampara.id} lampara={lampara} />
