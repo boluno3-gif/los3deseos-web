@@ -4,6 +4,33 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { paginas, cabecera } from "./src/seo.js";
 import { tienda } from "./src/datos.js";
+import { ANCHOS, version } from "./src/fotos.js";
+
+// Fotos ligeras: al arrancar o compilar, cada foto de public/fotos/ que no tenga todavía
+// sus versiones pequeñas (1-300.jpg, 1-600.jpg) las recibe. Solo se crean las que faltan.
+function fotosLigeras() {
+  return {
+    name: "fotos-ligeras",
+    async buildStart() {
+      let sharp;
+      try { sharp = (await import("sharp")).default; } catch { return; } // sin sharp, se usan las ya creadas
+      const carpeta = path.resolve("public/fotos");
+      const fotos = fs.readdirSync(carpeta, { recursive: true })
+        .map((f) => path.join(carpeta, f))
+        .filter((f) => f.endsWith(".jpg") && !/-\d+\.jpg$/.test(f));
+      let creadas = 0;
+      for (const foto of fotos) {
+        for (const ancho of ANCHOS) {
+          const destino = version(foto, ancho);
+          if (fs.existsSync(destino) && fs.statSync(destino).mtimeMs >= fs.statSync(foto).mtimeMs) continue;
+          await sharp(foto).resize({ width: ancho }).jpeg({ quality: 78, mozjpeg: true }).toFile(destino);
+          creadas++;
+        }
+      }
+      if (creadas) console.log(`Fotos ligeras: ${creadas} versiones nuevas creadas`);
+    },
+  };
+}
 
 // SEO: al compilar, cada página (portada y una por lámpara) recibe en su <head>
 // su propio título, descripción, vista previa para redes y datos de producto.
@@ -39,5 +66,5 @@ function seo() {
 }
 
 export default defineConfig({
-  plugins: [react(), seo()],
+  plugins: [react(), seo(), fotosLigeras()],
 });

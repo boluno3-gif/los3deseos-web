@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { tamanos, version } from "../fotos.js";
 
 // Galería de la ficha: foto grande y miniaturas de todas las fotos de la lámpara.
 // La foto grande se desliza con el dedo (o arrastrando con el ratón) a izquierda y derecha.
@@ -10,6 +11,8 @@ function Foto({ src, alt }) {
     <img
       className={`vista ${apaisada ? "vista-apaisada" : ""}`}
       src={src}
+      srcSet={tamanos(src)}
+      sizes="(max-width: 820px) 100vw, 600px"
       alt={alt}
       draggable="false"
       onLoad={(e) => setApaisada(e.currentTarget.naturalWidth > e.currentTarget.naturalHeight)}
@@ -87,7 +90,7 @@ export default function Galeria({ lampara }) {
         <div className="miniaturas">
           {fotos.map((src, i) => (
             <button key={src} type="button" aria-label={`Foto ${i + 1} de ${fotos.length}`} aria-pressed={i === elegida} onClick={() => setElegida(i)}>
-              <img className="vista" src={src} alt="" loading="lazy" />
+              <img className="vista" src={version(src, 300)} alt="" loading="lazy" />
             </button>
           ))}
         </div>

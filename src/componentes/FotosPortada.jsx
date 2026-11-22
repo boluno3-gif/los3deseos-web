@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { lamparas } from "../datos.js";
+import { tamanos } from "../fotos.js";
 
 // Fotos de la portada: se ven tres a la vez y giran en rueda al deslizarlas con el dedo,
 // al tocar una foto (la de un lado pasa al centro; la del centro avanza) o con las flechas.
@@ -82,6 +83,8 @@ export default function FotosPortada() {
             <img
               key={i}
               src={l.fotos.encendida}
+              srcSet={tamanos(l.fotos.encendida)}
+              sizes="160px"
               alt=""
               draggable="false"
               style={{

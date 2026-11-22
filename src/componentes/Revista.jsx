@@ -3,6 +3,7 @@ import { tienda, lamparas, enlaceFicha } from "../datos.js";
 import { Enlace } from "../ruta.jsx";
 import Logo from "./Logo.jsx";
 import Precio from "./Precio.jsx";
+import { tamanos } from "../fotos.js";
 
 // Revista que pasa sus hojas deslizándolas con el dedo (o arrastrando con el ratón).
 // Mientras nadie la toca, las hojas se pasan solas para que se entienda que se pueden pasar.
@@ -32,7 +33,13 @@ function Portadilla() {
 function Foto({ lampara, numero }) {
   return (
     <div className="revista-foto">
-      <img src={lampara.fotos.encendida} alt={`Lámpara ${lampara.nombre}`} draggable="false" />
+      <img
+        src={lampara.fotos.encendida}
+        srcSet={tamanos(lampara.fotos.encendida)}
+        sizes="(max-width: 1020px) 47vw, 480px"
+        alt={`Lámpara ${lampara.nombre}`}
+        draggable="false"
+      />
       <span className="revista-folio">{String(numero).padStart(2, "0")}</span>
     </div>
   );

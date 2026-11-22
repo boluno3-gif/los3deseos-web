@@ -1,6 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { enlaceEtsy } from "../datos.js";
 import Precio from "./Precio.jsx";
+import { tamanos } from "../fotos.js";
+
+// Ancho de la foto en pantalla (igual que .escena-foto en estilos.css)
+const TAMANO_ESCENA = "(max-width: 820px) 58vw, 400px";
 
 // Convierte el avance p (0 a 1) en un valor de 0 a 1 entre los puntos a y b
 export const tramo = (p, a, b) => Math.min(1, Math.max(0, (p - a) / (b - a)));
@@ -77,8 +81,8 @@ export default function Escena({ lampara }) {
             </div>
           </div>
           <div className="escena-foto">
-            <img className={apagada ? "" : "efecto-apagada"} src={apagada ?? encendida} alt={`Lámpara ${lampara.nombre} apagada`} />
-            <img src={encendida} alt="" style={{ opacity: luz }} />
+            <img className={apagada ? "" : "efecto-apagada"} src={apagada ?? encendida} srcSet={tamanos(apagada ?? encendida)} sizes={TAMANO_ESCENA} alt={`Lámpara ${lampara.nombre} apagada`} />
+            <img src={encendida} srcSet={tamanos(encendida)} sizes={TAMANO_ESCENA} alt="" style={{ opacity: luz }} />
             <div className="destello" style={{ opacity: opacidad.destello }} />
           </div>
         </div>
