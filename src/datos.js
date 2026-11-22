@@ -95,8 +95,8 @@ export const lamparas = [
     fotos: fotosDe("seda", 6),
   },
   {
-    id: "doble-ola",
-    nombre: "Doble ola",
+    id: "ola-doble",
+    nombre: "Ola Doble",
     precio: 44.9,
     medidas: "11 × 22 × 11 cm",
     etsy: "4622715284",
@@ -106,7 +106,7 @@ export const lamparas = [
     },
     descripcion:
       "Una lámpara de mesa en forma de columna, con decenas de lamas blancas que se ondulan en doble ola y cambian de aspecto desde cada ángulo. Apagada parece una escultura, y encendida la luz se filtra entre las lamas y dibuja una trama cálida y suave. Alta y esbelta, queda bien en el salón, una consola, el escritorio o la mesita de noche.",
-    fotos: fotosDe("doble-ola", 8),
+    fotos: fotosDe("ola-doble", 8),
   },
   {
     id: "lamas",

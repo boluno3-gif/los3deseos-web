@@ -14,7 +14,7 @@
   --fondo: var(--crema);
   --tinta: var(--oscuro);
   --apagado: #4A403A;
-  --tenue: #7A6E64;
+  --tenue: #746860; /* contraste 4,6 sobre el crema: legible en texto pequeño */
   --detalle: #5E6B52;
   --tarjeta: #3A2A22;
   --precio: var(--terracota);
@@ -157,6 +157,8 @@ h2, .datos h1 { font-size: clamp(32px, 4vw, 46px); }
 .hero-velo { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20, 13, 8, 0.78), rgba(20, 13, 8, 0.45) 45%, rgba(20, 13, 8, 0.1)); }
 .hero-texto { position: relative; flex: 1 1 440px; padding: 64px 56px; display: flex; flex-direction: column; justify-content: center; gap: 24px; }
 .hero h1 { font-size: clamp(42px, 6vw, 72px); line-height: 1; color: #FBF4EA; }
+.hero .antetitulo { color: var(--dorado); margin-bottom: -8px; }
+.hero .antetitulo span { display: block; } /* cada frase en su línea */
 .hero-texto p { max-width: 30em; color: #D9CBBA; }
 .botones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
 /* Fotos de la portada: tres a la vista, se deslizan con el dedo y giran en rueda */

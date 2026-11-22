@@ -12,6 +12,9 @@ DirectorySlash Off
   RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
   RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
 
+  # Direcciones antiguas que cambiaron de nombre → la nueva (301: Google pasa todo a la nueva)
+  RewriteRule ^lampara/doble-ola/?$ /lampara/ola-doble [R=301,L]
+
   # /lampara/lamas → /lampara/lamas/index.html (la página con el título y la descripción de Lamas)
   RewriteCond %{REQUEST_FILENAME} -d
   RewriteCond %{REQUEST_FILENAME}/index.html -f

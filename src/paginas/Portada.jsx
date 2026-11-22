@@ -44,6 +44,10 @@ export default function Portada() {
             {videoPortada && <video className="hero-video" src={videoPortada} autoPlay muted loop playsInline aria-hidden="true" />}
             <div className="hero-velo" aria-hidden="true" />
             <div className="hero-texto">
+              <p className="antetitulo">
+                <span>Lámparas de diseño impresas en 3D</span>
+                {tienda.envio.gratis && <span>Envío gratis en España</span>}
+              </p>
               <h1>Apagada es una escultura, encendida es otra cosa</h1>
               <p>Cada lámpara se fabrica capa a capa cuando la pides, con luz LED regulable en tres tonos: cálida, neutra o fría.</p>
               <div className="botones">
