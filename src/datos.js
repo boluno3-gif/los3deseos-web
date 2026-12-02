@@ -1,7 +1,7 @@
 // ─────────────────────────────────────────────────────────────
 //  DATOS DE LA TIENDA
-//  Todo lo que se cambia a menudo está aquí: precios, oferta,
-//  textos y fotos. El resto de archivos solo lo lee.
+//  Todo lo que se cambia a menudo está aquí: precios, enlaces
+//  de Etsy y textos. El resto de archivos solo lo lee.
 // ─────────────────────────────────────────────────────────────
 
 export const tienda = {
@@ -10,99 +10,47 @@ export const tienda = {
   correo: "impresiones.los3deseos@gmail.com",
   etsy: "https://www.etsy.com/shop/Los3Deseos",
   instagram: { usuario: "@los3deseos_", enlace: "https://www.instagram.com/los3deseos_/" },
-
-  // Oferta: cambia "activa" a false para quitarla de toda la web
-  oferta: { activa: true, porcentaje: 15, nombre: "Pre Black Friday" },
-
-  // Datos iguales para todas las lámparas (sustituye lo que va entre corchetes)
-  comunes: {
-    material: "PLA",
-    luz: "LED regulable en 3 tonos: cálida (3000 K), neutra (4000 K) o fría (6400 K)",
-    cable: "Cable USB de 5 V: se enchufa a un cargador USB o a un puerto USB",
-    plazo: "se fabrica en 2-3 días",
-    envio: "Gratis",
-  },
-
-  // Vídeo de fondo de la portada: pon el archivo en public/video/ y escribe "/video/portada.mp4"
-  videoPortada: "/video/portada.mp4",
-
-  // Secciones de la portada que aún no se muestran
-  mostrarEncargos: false,
-  resenas: [
-    // { texto: "Reseña real de Etsy", nombre: "Nombre", lampara: "Lamas" },
-  ],
+  plazo: "3-5 días",
+  envio: "Envío gratis a la península",
 };
 
-// Cada lámpara. Fotos: cada lámpara tiene su carpeta en public/fotos/ con las fotos
-// numeradas en el orden de la galería: 1.jpg es la encendida y 2.jpg la apagada.
-// Para añadir una foto, ponla con el siguiente número y sube "cantidad" en 1.
-// "ajustadas": la carpeta tiene además escena-encendida.jpg y escena-apagada.jpg, copias de
-// 1.jpg y 2.jpg recolocadas para que la lámpara coincida al pasar de apagada a encendida.
-const fotosDe = (carpeta, cantidad, ajustadas = false) => {
-  const lista = Array.from({ length: cantidad }, (_, i) => `/fotos/${carpeta}/${i + 1}.jpg`);
-  const escena = ajustadas
-    ? { encendida: `/fotos/${carpeta}/escena-encendida.jpg`, apagada: `/fotos/${carpeta}/escena-apagada.jpg` }
-    : { encendida: lista[0], apagada: lista[1] };
-  return { encendida: lista[0], apagada: lista[1], galeria: lista, escena };
-};
-
-export const lamparas = [
+// Cada modelo de litofanía.
+// - precio: número (por ejemplo 29.9) o null mientras no esté decidido.
+// - etsy: el número del anuncio de Etsy (lo que va después de /listing/ en el enlace)
+//   o null: entonces el botón lleva a la tienda de Etsy entera.
+// - forma: el dibujo y la vista del probador (luna, cuadro, cilindro o corazon).
+export const modelos = [
   {
-    id: "lamas",
-    nombre: "Lamas",
-    precio: 44.9,
-    medidas: "11 × 22 × 11 cm",
-    etsy: "4618371309",
-    escena: {
-      apagada: "Lamas onduladas que se levantan capa a capa sobre una base acanalada.",
-      encendida: "La luz se cuela entre las lamas y dibuja sombras suaves.",
-    },
-    descripcion:
-      "Una lámpara de mesa de lamas onduladas sobre una base acanalada. Apagada parece una escultura, y encendida la luz se cuela entre las lamas y dibuja sombras suaves. Queda bien en la mesita de noche, una estantería o el salón.",
-    fotos: fotosDe("lamas", 9, true),
+    id: "luna",
+    nombre: "Luna",
+    forma: "luna",
+    precio: null,
+    etsy: null,
+    texto: "Una lámpara con forma de luna llena que, al encenderse, deja ver tu foto entre los cráteres.",
   },
   {
-    id: "opalo-mini",
-    nombre: "Ópalo Mini",
-    precio: 34.9,
-    medidas: "13,5 × 21 × 13,5 cm",
-    etsy: "4616261694",
-    escena: {
-      apagada: "Una forma ondulada que gira sobre sí misma.",
-      encendida: "Brilla entera, como una piedra de ópalo con luz dentro.",
-    },
-    descripcion:
-      "Una lámpara de mesa con forma ondulada y retorcida. Apagada luce como una pieza de decoración, y encendida brilla entera con una luz cálida y suave. Queda bien en la mesita de noche, una estantería o el salón.",
-    fotos: fotosDe("opalo", 9, true),
+    id: "cuadro",
+    nombre: "Cuadro con luz",
+    forma: "cuadro",
+    precio: null,
+    etsy: null,
+    texto: "Tu foto en un marco con luz para la mesita o la estantería. Apagado parece un relieve blanco; al encenderlo aparece la foto con todos sus detalles.",
   },
   {
-    id: "marea-mini",
-    nombre: "Marea Mini",
-    precio: 34.9,
-    medidas: "13,2 × 19,6 × 13,2 cm",
-    etsy: "4615974607",
-    escena: {
-      apagada: "Una espiral trenzada que se levanta capa a capa.",
-      encendida: "La trama deja pasar una luz suave que llena la habitación.",
-    },
-    descripcion:
-      "Una lámpara de mesa con forma de espiral trenzada. Apagada luce como una pieza de decoración, y encendida la trama reparte una luz cálida y suave. Queda bien en la mesita de noche, una estantería o el salón.",
-    fotos: fotosDe("marea", 7, true),
+    id: "cilindro",
+    nombre: "Lámpara cilíndrica",
+    forma: "cilindro",
+    precio: null,
+    etsy: null,
+    texto: "La foto rodea una lámpara redonda que se ilumina por dentro. Queda preciosa en la mesita de noche o el salón.",
   },
   {
-    id: "arbol-de-navidad",
-    nombre: "Árbol de Navidad",
-    precio: 34.9,
-    medidas: "12 × 27,5 × 12 cm",
-    etsy: "4615962377",
-    distintivo: "Navidad",
-    escena: {
-      apagada: "Un árbol en espiral con su estrella en la punta.",
-      encendida: "Encendido, ilumina la Navidad con una luz cálida.",
-    },
-    descripcion:
-      "Una lámpara con forma de árbol de Navidad en espiral, rematada con una estrella. Apagada decora como un adorno más, y encendida da una luz cálida y suave. Perfecta para el salón, la entrada o como regalo.",
-    fotos: fotosDe("arbol", 11, true),
+    id: "corazon",
+    nombre: "Formas especiales",
+    forma: "corazon",
+    precio: null,
+    etsy: null,
+    texto: "Corazón, círculo y otras formas para regalar en San Valentín, aniversarios, el Día de la Madre o el nacimiento de un bebé.",
   },
 ];
 
@@ -110,10 +58,4 @@ export const lamparas = [
 
 const formato = new Intl.NumberFormat("es-ES", { style: "currency", currency: "EUR" });
 export const euros = (cantidad) => formato.format(cantidad);
-
-// Precio con descuento, redondeado hacia abajo al céntimo, igual que Etsy
-export const conDescuento = (precio) =>
-  Math.floor((Math.round(precio * 100) * (100 - tienda.oferta.porcentaje)) / 100) / 100;
-
-export const enlaceEtsy = (lampara) => `https://www.etsy.com/es/listing/${lampara.etsy}`;
-export const enlaceFicha = (lampara) => `/lampara/${lampara.id}`;
+export const enlaceEtsy = (modelo) => (modelo.etsy ? `https://www.etsy.com/es/listing/${modelo.etsy}` : tienda.etsy);
