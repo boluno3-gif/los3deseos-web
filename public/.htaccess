@@ -1,0 +1,31 @@
+# Instrucciones para el servidor de Hostinger.
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # www.los3deseos.com → los3deseos.com (una sola dirección para Google)
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+
+  # Direcciones de la web anterior (por ejemplo /lampara/lamas): llevan a la portada (301)
+  RewriteRule ^lampara(/.*)?$ / [R=301,L]
+
+  # Cualquier otra dirección que no sea un archivo real: se envía la portada
+  RewriteRule ^index\.html$ - [L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule . /index.html [L]
+</IfModule>
+
+# El motor del recorte automático (.wasm) debe llegar con su tipo para que el navegador lo arranque
+AddType application/wasm .wasm
+
+# Las páginas (.html): el navegador debe preguntar siempre si hay una versión nueva antes de
+# usar la que tiene guardada. Así los cambios se ven al momento, sin tener que recargar a mano.
+# Las fotos y el programa no lo necesitan: cuando cambian, cambia su nombre o su marca.
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
