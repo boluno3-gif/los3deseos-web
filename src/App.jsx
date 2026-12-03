@@ -2,11 +2,11 @@ import { useEffect, useState } from "react";
 import { tienda, modelos, euros, enlaceEtsy } from "./datos.js";
 import Logo from "./componentes/Logo.jsx";
 import Demostracion from "./componentes/Demostracion.jsx";
-import Probador from "./componentes/Probador.jsx";
+import LunaScroll from "./componentes/LunaScroll.jsx";
 import Forma from "./componentes/Forma.jsx";
 
 const pasos = [
-  { titulo: "Elige el modelo", texto: "Luna, cuadro, cilindro o corazón. Pruébalo con tu foto para ver cómo queda." },
+  { titulo: "Elige el modelo", texto: "Luna, cuadro, cilindro o corazón: elige la que más te guste." },
   { titulo: "Pídelo en Etsy", texto: "Haz el pedido en nuestra tienda de Etsy y mándanos tu foto por mensaje." },
   { titulo: "La hacemos en Málaga", texto: `La imprimimos en 3D capa a capa. Se fabrica en ${tienda.plazo}.` },
   { titulo: "Te llega a casa", texto: `Embalada con mimo para que llegue perfecta. ${tienda.envio}.` },
@@ -34,7 +34,7 @@ const preguntas = [
   },
   {
     p: "¿Sirve cualquier foto?",
-    r: "Casi cualquiera, pero las mejores son las fotos nítidas, con buena luz y con las caras grandes. Prueba la tuya en el probador para hacerte una idea.",
+    r: "Casi cualquiera, pero las mejores son las fotos nítidas, con buena luz y con las caras grandes. Si tienes dudas con la tuya, escríbenos y te aconsejamos.",
   },
 ];
 
@@ -63,7 +63,7 @@ export default function App() {
         <div className="cabecera-fila">
           <a href="#inicio" className="marca"><Logo alto={17} />{tienda.nombre}</a>
           <nav aria-label="Principal" className="menu">
-            <a href="#probador">Pruébalo</a>
+            <a href="#luna">Así se enciende</a>
             <a href="#modelos">Modelos</a>
             <a href="#como">Cómo se pide</a>
             <a href="#preguntas">Preguntas</a>
@@ -90,26 +90,16 @@ export default function App() {
                 Hecha a mano, capa a capa, con impresión 3D.
               </p>
               <div className="hero-ctas">
-                <a className="boton boton-claro" href="#probador">Pruébalo con tu foto <Flecha /></a>
-                <a className="enlace-flecha enlace-claro" href="#modelos">ver los modelos <Flecha /></a>
+                <a className="boton boton-claro" href="#modelos">Ver los modelos <Flecha /></a>
+                <a className="enlace-flecha enlace-claro" href={tienda.etsy} target="_blank" rel="noreferrer">ir a la tienda de Etsy <Flecha /></a>
               </div>
             </div>
             <Demostracion />
           </div>
         </section>
 
-        <section className="panel-oscuro" id="probador">
-          <div className="ancho seccion">
-            <div className="seccion-titulo">
-              <div>
-                <p className="antetitulo antetitulo-claro">El probador</p>
-                <h2>Mira cómo queda <em>tu foto</em></h2>
-              </div>
-              <p>Sube una foto y mírala en cada modelo, apagada y encendida. No sale de tu móvil: no se envía a ningún sitio.</p>
-            </div>
-            <Probador />
-          </div>
-        </section>
+        {/* Provisional: luna que se enciende al bajar (el probador está guardado en componentes/Probador.jsx) */}
+        <LunaScroll />
 
         <section className="ancho seccion" id="modelos">
           <div className="seccion-titulo">
@@ -200,7 +190,7 @@ export default function App() {
             <h2>Convierte un recuerdo en <em>luz</em></h2>
             <p>Para un aniversario, un cumpleaños, el Día de la Madre o simplemente porque sí.</p>
             <div className="hero-ctas">
-              <a className="boton boton-claro" href="#probador">Pruébalo con tu foto <Flecha /></a>
+              <a className="boton boton-claro" href="#modelos">Ver los modelos <Flecha /></a>
               <a className="enlace-flecha enlace-claro" href={tienda.etsy} target="_blank" rel="noreferrer">ir a la tienda de Etsy <Flecha /></a>
             </div>
             <ul className="confianza">
@@ -220,7 +210,7 @@ export default function App() {
           </div>
           <div>
             <h4>La web</h4>
-            <a href="#probador">Probador</a>
+            <a href="#luna">Así se enciende</a>
             <a href="#modelos">Modelos</a>
             <a href="#como">Cómo se pide</a>
             <a href="#preguntas">Preguntas</a>

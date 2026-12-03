@@ -398,3 +398,29 @@ h1 em, h2 em {
 .en-3d .probador-pieza { width: fit-content; max-width: 100%; }
 .en-3d .probador-pieza canvas { width: auto; height: min(380px, 95vw); cursor: ew-resize; }
 .forma-cilindro.en-3d .probador-peana { width: 100%; margin-top: -10px; }
+
+/* Luna que se enciende al bajar: la sección es alta y la luna se queda fija mientras se baja */
+.luna-scroll { --luz: 0; position: relative; height: 260vh; background: #0D0A08; color: var(--crema); }
+.luna-fija {
+  position: sticky; top: 0; height: 100vh; display: flex; align-items: center; overflow: hidden;
+  background: radial-gradient(ellipse 45% 55% at 70% 55%, rgba(226, 160, 90, calc(var(--luz) * .32)), transparent 70%);
+}
+.luna-contenido { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 48px; }
+.luna-texto h2 { font: 400 clamp(36px, 5vw, 64px)/1.05 var(--display); margin: 12px 0 20px; }
+.luna-texto h2 em { font-family: var(--cursiva); font-style: italic; color: var(--ambar); }
+.luna-texto > p:not(.antetitulo) { color: #CFC4B6; max-width: 30em; }
+.luna-estado { display: flex; align-items: center; gap: 14px; margin-top: 28px; font: 700 13px var(--texto); letter-spacing: .12em; text-transform: uppercase; }
+.luna-estado span:last-child { color: var(--ambar); }
+.luna-estado i { position: relative; width: 120px; height: 2px; background: #3a2e26; border-radius: 2px; overflow: hidden; }
+.luna-estado b { position: absolute; inset: 0 auto 0 0; background: var(--ambar); }
+.luna-pieza { position: relative; justify-self: center; width: min(100%, 440px); aspect-ratio: 1; }
+.luna-pieza canvas, .luna-pieza img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.luna-pieza .luna-encendida { opacity: var(--luz); filter: drop-shadow(0 0 calc(var(--luz) * 48px) rgba(255, 190, 110, .55)); }
+.luna-peana { position: absolute; left: 50%; bottom: -14px; width: 34%; height: 16px; transform: translateX(-50%); background: #2a1a14; clip-path: polygon(12% 0, 88% 0, 100% 100%, 0 100%); }
+@media (max-width: 760px) {
+  .luna-contenido { grid-template-columns: 1fr; gap: 28px; text-align: center; }
+  .luna-texto > p:not(.antetitulo) { margin-inline: auto; }
+  .luna-estado { justify-content: center; }
+  .luna-pieza { width: min(100%, 300px); }
+  .luna-fija { background: radial-gradient(ellipse 70% 45% at 50% 68%, rgba(226, 160, 90, calc(var(--luz) * .32)), transparent 70%); }
+}
